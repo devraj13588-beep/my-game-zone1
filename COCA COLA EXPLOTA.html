@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Prince's Game Zone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff00cc, #3333ff);
+            color: white;
+            text-align: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1 { padding: 40px; font-size: 50px; text-shadow: 3px 3px 15px rgba(0,0,0,0.6); margin: 0; }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 40px;
+            gap: 30px;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            width: 300px;
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .game-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .play-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 35px;
+            background: #00ffcc;
+            color: #000;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            cursor: pointer;
+            border: none;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .play-btn:hover {
+            background: #fffb00;
+            box-shadow: 0 0 20px #fffb00;
+            transform: scale(1.1);
+        }
+
+        /* The Pop-up Window for the Game */
+        #game-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.98);
+            z-index: 1000;
+        }
+
+        #game-container {
+            position: relative;
+            width: 95%;
+            height: 85%;
+            margin: 3% auto;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 4px solid #00ffcc;
+            border-radius: 15px;
+            background: #000;
+            box-shadow: 0 0 50px rgba(0, 255, 204, 0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -50px; 
+            right: 0;
+            font-size: 40px;
+            color: #ff0055;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover { color: white; transform: rotate(90deg); }
+
+        footer {
+            margin-top: 100px;
+            padding: 30px;
+            background: rgba(0,0,0,0.6);
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎮 Prince's Game Zone 🚀</h1>
+
+    <div class="container">
+        <div class="game-card">
+            <div style="font-size: 50px; margin-bottom: 10px;">🚗</div>
+            <h2>Funny Cars</h2>
+            <p>The main event. Experience the chaos of the Cars!</p>
+            <button onclick="openGame('index.html')" class="play-btn">Play Now</button>
+        </div>
+
+        <div class="game-card">
+            <div style="font-size: 50px; margin-bottom: 10px;">🔥</div>
+            <h2>Next Project</h2>
+            <p>Something even crazier is being built in the lab right now.</p>
+            <button class="play-btn" style="opacity: 0.4; cursor: not-allowed; background: #888;">Locked</button>
+        </div>
+    </div>
+
+    <div id="game-overlay">
+        <div id="game-container">
+            <span class="close-btn" onclick="closeGame()">×</span>
+            <iframe id="game-framework" src="" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 PRINCE | BUILT WITH UNITY & PURE ADRENALINE 🗿
+    </footer>
+
+    <script>
+        function openGame(url) {
+            document.getElementById('game-framework').src = url;
+            document.getElementById('game-overlay').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeGame() {
+            document.getElementById('game-overlay').style.display = 'none';
+            document.getElementById('game-framework').src = '';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+
+</body>
+</html>
